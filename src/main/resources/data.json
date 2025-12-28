@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Luke Skywalker",
+    "species": "Human",
+    "planet": "Tatooine",
+    "quotes": "I want to be a Jedi like my father before me"
+  },
+  {
+    "name": "Darth Vader",
+    "species": "Human",
+    "planet": "Tatooine",
+    "quotes": "I am your father"
+  },
+  {
+    "name": "Leia Organa",
+    "species": "Human",
+    "planet": "Alderaan",
+    "quotes": "Help me, Obi-Wan Kenobi. You're my only hope."
+  },
+  {
+    "name": "Han Solo",
+    "species": "Human",
+    "planet": "Corellia",
+    "quotes": "Never tell me the odds"
+  },
+  {
+    "name": "Yoda",
+    "species": "Unknown",
+    "planet": "Dagobah",
+    "quotes": "Do or do not. There is no try"
+  }
+]

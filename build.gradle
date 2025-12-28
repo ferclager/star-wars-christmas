@@ -1,0 +1,60 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.1'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'io.github.ferclager'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-h2console'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	compileOnly 'org.projectlombok:lombok'
+	runtimeOnly 'com.h2database:h2'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+	testLogging.info.showStandardStreams = false
+
+	def outputCache = new LinkedList<String>()
+	beforeTest { TestDescriptor td -> outputCache.clear() }
+	onOutput { TestDescriptor td, TestOutputEvent toe ->
+		outputCache.add(toe.getMessage())
+		while (outputCache.size() > 1000) outputCache.remove()
+	}
+	def colorReset = '\u001B[0m'
+	def colorGreen = '\u001B[32m'
+	def colorRed = '\u001B[31m'
+	afterTest { TestDescriptor td, TestResult tr ->
+		def color = (tr.resultType == TestResult.ResultType.SUCCESS) ? colorGreen : (tr.resultType == TestResult.ResultType.FAILURE ? colorRed : colorReset)
+		println("- Test result for ${td.className}${td.name}: ${color}${tr.resultType}${colorReset}")
+		if (tr.resultType == TestResult.ResultType.FAILURE && outputCache.size() > 0) {
+			outputCache.each { print(" > $it") }
+			println()
+		}
+	}
+}

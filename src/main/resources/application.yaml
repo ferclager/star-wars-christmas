@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: star-wars
+  main:
+    log-startup-info: false
+  datasource:
+    url: jdbc:h2:file:./data/starwars-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{36} - %msg%n"
